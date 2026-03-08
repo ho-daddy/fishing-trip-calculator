@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>출조 정산 계산기</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎣 출조 정산 계산기</h1>
+
+    <!-- 출조 이름 -->
+    <section class="section">
+      <label for="tripName">출조 이름</label>
+      <input type="text" id="tripName" placeholder="예: 2026년 3월 서해 우럭 출조">
+    </section>
+
+    <!-- 참가자 관리 -->
+    <section class="section">
+      <h2>참가자 명단</h2>
+      <div class="input-row">
+        <input type="text" id="participantInput" placeholder="참가자 이름 입력">
+        <button onclick="addParticipant()" class="btn btn-add">추가</button>
+      </div>
+      <ul id="participantList" class="tag-list"></ul>
+    </section>
+
+    <!-- 지출항목 관리 -->
+    <section class="section">
+      <h2>지출 항목</h2>
+      <div id="expenseList"></div>
+      <button onclick="addExpense()" class="btn btn-add btn-full">+ 지출항목 추가</button>
+    </section>
+
+    <!-- 실지출 입력 -->
+    <section class="section">
+      <h2>참가자별 실지출 금액</h2>
+      <div id="actualPaymentList"></div>
+    </section>
+
+    <!-- 정산 결과 -->
+    <section class="section">
+      <h2>정산 결과</h2>
+      <button onclick="calculate()" class="btn btn-primary btn-full">정산 계산하기</button>
+      <div id="resultArea"></div>
+    </section>
+
+    <!-- 데이터 관리 -->
+    <section class="section">
+      <h2>데이터 관리</h2>
+      <div class="btn-group">
+        <button onclick="downloadJSON()" class="btn btn-secondary">JSON 다운로드</button>
+        <label class="btn btn-secondary btn-file">
+          JSON 업로드
+          <input type="file" accept=".json" onchange="uploadJSON(event)" hidden>
+        </label>
+        <button onclick="resetAll()" class="btn btn-danger">초기화</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

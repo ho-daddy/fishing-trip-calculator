@@ -1,0 +1,418 @@
+/* 기본 스타일 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4f8;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1a365d;
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: #2d3748;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+/* 섹션 카드 */
+.section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 입력 필드 */
+input[type="text"],
+input[type="number"] {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: #4a5568;
+}
+
+/* 입력 행 */
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+}
+
+/* 버튼 */
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-add {
+  background: #48bb78;
+  color: #fff;
+}
+
+.btn-add:hover {
+  background: #38a169;
+}
+
+.btn-primary {
+  background: #4299e1;
+  color: #fff;
+  font-size: 1rem;
+  padding: 14px;
+}
+
+.btn-primary:hover {
+  background: #3182ce;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #4a5568;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e0;
+}
+
+.btn-danger {
+  background: #fc8181;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #f56565;
+}
+
+.btn-remove {
+  background: #fed7d7;
+  color: #e53e3e;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+.btn-remove:hover {
+  background: #feb2b2;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-file {
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-group .btn {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* 참가자 태그 */
+.tag-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tag-list li button {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* 지출항목 카드 */
+.expense-card {
+  background: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.expense-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.expense-header strong {
+  font-size: 0.95rem;
+  color: #2d3748;
+}
+
+.expense-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.expense-fields .field {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-fields .field label {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+/* 분담자 체크박스 */
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background: #edf2f7;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.checkbox-group label:has(input:checked) {
+  background: #bee3f8;
+  color: #2b6cb0;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* 실지출 입력 목록 */
+.payment-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.payment-row span {
+  min-width: 80px;
+  font-weight: 500;
+}
+
+.payment-row input {
+  flex: 1;
+  max-width: 200px;
+}
+
+/* 결과 테이블 */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.result-table th,
+.result-table td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.result-table th {
+  background: #edf2f7;
+  font-weight: 600;
+  color: #4a5568;
+  position: sticky;
+  top: 0;
+}
+
+.result-table th:first-child,
+.result-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.result-table tr:hover {
+  background: #f7fafc;
+}
+
+/* 정산금액 색상 */
+.amount-receive {
+  color: #2f855a;
+  font-weight: 700;
+}
+
+.amount-pay {
+  color: #e53e3e;
+  font-weight: 700;
+}
+
+.amount-zero {
+  color: #a0aec0;
+}
+
+/* 합계 행 */
+.result-table tr.total-row {
+  border-top: 2px solid #4a5568;
+  font-weight: 700;
+}
+
+.result-table tr.total-row td {
+  padding-top: 12px;
+}
+
+/* 테이블 가로 스크롤 */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 정산 요약 */
+.settlement-summary {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fffff0;
+  border: 1px solid #fefcbf;
+  border-radius: 10px;
+}
+
+.settlement-summary h3 {
+  font-size: 1rem;
+  color: #744210;
+  margin-bottom: 10px;
+}
+
+.settlement-summary ul {
+  list-style: none;
+  padding: 0;
+}
+
+.settlement-summary li {
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed #fefcbf;
+}
+
+.settlement-summary li:last-child {
+  border-bottom: none;
+}
+
+/* 반응형 */
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .expense-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn-group .btn {
+    min-width: auto;
+  }
+
+  .payment-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .payment-row input {
+    max-width: 100%;
+  }
+
+  .result-table {
+    font-size: 0.8rem;
+  }
+
+  .result-table th,
+  .result-table td {
+    padding: 8px 6px;
+  }
+}
