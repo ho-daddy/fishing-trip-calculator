@@ -10,6 +10,7 @@ body {
   background: #f0f4f8;
   color: #333;
   line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
 }
 
 .container {
@@ -44,18 +45,28 @@ h2 {
 
 /* 입력 필드 */
 input[type="text"],
-input[type="number"] {
-  padding: 10px 12px;
+input[type="number"],
+select {
+  padding: 12px 14px;
   border: 1px solid #cbd5e0;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 16px; /* iOS zoom 방지 */
   width: 100%;
   outline: none;
   transition: border-color 0.2s;
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+select {
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+  padding-right: 36px;
 }
 
 input[type="text"]:focus,
-input[type="number"]:focus {
+input[type="number"]:focus,
+select:focus {
   border-color: #4299e1;
   box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
 }
@@ -80,7 +91,7 @@ label {
 
 /* 버튼 */
 .btn {
-  padding: 10px 16px;
+  padding: 12px 16px;
   border: none;
   border-radius: 8px;
   font-size: 0.9rem;
@@ -88,6 +99,7 @@ label {
   cursor: pointer;
   transition: background 0.2s, transform 0.1s;
   white-space: nowrap;
+  min-height: 44px;
 }
 
 .btn:active {
@@ -137,6 +149,7 @@ label {
   color: #e53e3e;
   padding: 6px 10px;
   font-size: 0.8rem;
+  min-height: auto;
 }
 
 .btn-remove:hover {
@@ -148,7 +161,9 @@ label {
 }
 
 .btn-file {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   cursor: pointer;
 }
@@ -180,7 +195,7 @@ label {
   gap: 6px;
   background: #ebf8ff;
   color: #2b6cb0;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -191,9 +206,14 @@ label {
   border: none;
   color: #e53e3e;
   cursor: pointer;
-  font-size: 1rem;
+  font-size: 1.1rem;
   line-height: 1;
-  padding: 0 2px;
+  padding: 4px;
+  min-width: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* 지출항목 카드 */
@@ -234,22 +254,72 @@ label {
   margin-bottom: 4px;
 }
 
+/* 결제자 선택 */
+.expense-payer {
+  margin-bottom: 12px;
+}
+
+.expense-payer label {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+/* 분담 모드 토글 */
+.split-mode {
+  margin-bottom: 8px;
+}
+
+.split-mode > label {
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.split-toggle {
+  display: flex;
+  gap: 16px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #edf2f7;
+}
+
+.radio-label:has(input:checked) {
+  background: #bee3f8;
+  color: #2b6cb0;
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
 /* 분담자 체크박스 */
 .checkbox-group {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 8px;
 }
 
 .checkbox-group label {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-weight: 400;
   font-size: 0.9rem;
   cursor: pointer;
   background: #edf2f7;
-  padding: 4px 10px;
+  padding: 8px 12px;
   border-radius: 6px;
 }
 
@@ -259,27 +329,24 @@ label {
 }
 
 .checkbox-group input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
 }
 
-/* 실지출 입력 목록 */
-.payment-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
+/* 1인당 금액 표시 */
+.per-person-calc {
+  color: #38a169;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 1.2em;
 }
 
-.payment-row span {
-  min-width: 80px;
-  font-weight: 500;
-}
-
-.payment-row input {
-  flex: 1;
-  max-width: 200px;
+.hint {
+  color: #a0aec0;
+  font-size: 0.85rem;
+  margin-top: 6px;
 }
 
 /* 결과 테이블 */
@@ -356,7 +423,7 @@ label {
 }
 
 .settlement-summary h3 {
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: #744210;
   margin-bottom: 10px;
 }
@@ -367,8 +434,9 @@ label {
 }
 
 .settlement-summary li {
-  padding: 6px 0;
-  font-size: 0.9rem;
+  padding: 10px 0;
+  font-size: 1rem;
+  line-height: 1.8;
   border-bottom: 1px dashed #fefcbf;
 }
 
@@ -376,14 +444,18 @@ label {
   border-bottom: none;
 }
 
-/* 반응형 */
-@media (max-width: 600px) {
+/* 반응형 - 모바일 */
+@media (max-width: 640px) {
   .container {
     padding: 12px;
   }
 
   h1 {
     font-size: 1.4rem;
+  }
+
+  .expense-card {
+    padding: 14px;
   }
 
   .expense-fields {
@@ -396,15 +468,12 @@ label {
 
   .btn-group .btn {
     min-width: auto;
+    width: 100%;
   }
 
-  .payment-row {
+  .split-toggle {
     flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .payment-row input {
-    max-width: 100%;
+    gap: 8px;
   }
 
   .result-table {
@@ -414,5 +483,9 @@ label {
   .result-table th,
   .result-table td {
     padding: 8px 6px;
+  }
+
+  .settlement-summary li {
+    font-size: 0.95rem;
   }
 }
