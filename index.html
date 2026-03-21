@@ -20,8 +20,9 @@
     <section class="section">
       <h2>참가자 명단</h2>
       <div class="input-row">
-        <input type="text" id="participantInput" placeholder="참가자 이름 입력">
-        <button onclick="addParticipant()" class="btn btn-add">추가</button>
+        <select id="participantSelect" onchange="addParticipant()">
+          <option value="">-- 멤버 선택 --</option>
+        </select>
       </div>
       <ul id="participantList" class="tag-list"></ul>
     </section>

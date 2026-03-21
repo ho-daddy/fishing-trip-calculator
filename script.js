@@ -2,6 +2,9 @@
 // 출조 정산 계산기 - 메인 스크립트 (v2)
 // ============================================
 
+// 고정 멤버 명단
+const MEMBERS = ['진일', '윤환', '백윤', '정호', '진규', '윤수', '현철', '주연', '재범', '민', '숙견'];
+
 // 앱 상태
 let state = {
   tripName: '',
@@ -21,29 +24,29 @@ document.addEventListener('DOMContentLoaded', () => {
     state.tripName = e.target.value;
     saveToStorage();
   });
-
-  document.getElementById('participantInput').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') addParticipant();
-  });
 });
 
 // ============================================
 // 참가자 관리
 // ============================================
 
+function renderMemberSelect() {
+  const select = document.getElementById('participantSelect');
+  const available = MEMBERS.filter(m => !state.participants.includes(m));
+
+  select.innerHTML = '<option value="">-- 멤버 선택 --</option>' +
+    available.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+
+  select.disabled = available.length === 0;
+}
+
 function addParticipant() {
-  const input = document.getElementById('participantInput');
-  const name = input.value.trim();
+  const select = document.getElementById('participantSelect');
+  const name = select.value;
 
   if (!name) return;
-  if (state.participants.includes(name)) {
-    alert('이미 등록된 참가자입니다.');
-    return;
-  }
 
   state.participants.push(name);
-  input.value = '';
-  input.focus();
 
   // 기존 지출항목 중 전원분담인 항목에 새 참가자 자동 추가
   state.expenses.forEach(exp => {
@@ -53,7 +56,10 @@ function addParticipant() {
   });
 
   saveToStorage();
-  renderAll();
+  renderMemberSelect();
+  renderParticipants();
+  renderExpenses();
+  autoCalculate();
 }
 
 function removeParticipant(name) {
@@ -70,6 +76,7 @@ function removeParticipant(name) {
   });
 
   saveToStorage();
+  renderMemberSelect();
   renderAll();
 }
 
@@ -269,6 +276,7 @@ function calculate() {
 
 function renderAll() {
   document.getElementById('tripName').value = state.tripName;
+  renderMemberSelect();
   renderParticipants();
   renderExpenses();
   autoCalculate();
